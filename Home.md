@@ -11,7 +11,7 @@
             h1
             {
                 padding-left: 10pt;
-                background-color: #cf1a1a;
+                background-color: #288d47;
                 color: #ffffff;
             }
             h2
@@ -65,7 +65,7 @@
         </style>
     </head>
     <body>
-        <h1>OEP Tool calculation failure notification COB {{ message.bus_date }} </h1>
+        <h1>OEP Tool finish calculation notification COB {{ message.bus_date }} </h1>
         <div class="note">Generated on <span class="highlight">{{ message.generated_on }}</span>
             at <span class="highlight">{{ message.generated_at }}</span></div>
 
@@ -82,13 +82,26 @@
                     <td class="name">{{message.calculation_type}}</td>
                 </tr>
                 <tr class="line">
-                    <td class="name">Failure time</td>
-                    <td class="name">{{message.failure_time|timestamp}}</td>
+                    <td class="name">Finish</td>
+                    <td class="name">{{message.finish_time|timestamp}}</td>
                 </tr>
-                 <tr class="line">
-                    <td class="name">Description</td>
-                    <td class="name">{{message.description}}</td>
+            </table>
+        </div>
+
+        <h2>Files</h2>
+
+        <div class="inline">
+            <table>
+                <tr>
+                    <th class="name">File</th>
+                    <th class="name">Path</th>
                 </tr>
+                {% for item in message.output_files %}
+                <tr class="line">
+                    <td class="name">{{item["file_type"]}}</td>
+                    <td class="name"><a href="file://{{ item["file_path"] }}">{{item["file_path"]}}</a></td>
+                </tr>
+                {% endfor %}
             </table>
         </div>
 
